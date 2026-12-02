@@ -6,7 +6,7 @@ export async function POST(req: NextRequest) {
     if (!message?.trim()) return NextResponse.json({ ok: false, error: 'No message' })
 
     const token    = process.env.TELEGRAM_BOT_TOKEN
-    const adminIds = (process.env.ADMIN_IDS || '8546867911').split(',').map(s => s.trim()).filter(Boolean)
+    const adminIds = (process.env.ADMIN_IDS || '').split(',').map(s => s.trim()).filter(Boolean)
 
     if (!token) return NextResponse.json({ ok: false, error: 'No token' })
 
